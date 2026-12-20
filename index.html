@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Adriel Rayen!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (festive headings), Inter (clean body), Caveat (Polaroid captions) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        hand: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        night: '#0b132b',
+                        deep: '#1c2541',
+                        gold: '#ffd166',
+                        coral: '#ff6b6b',
+                        skyblue: '#4cc9f0',
+                        cream: '#fff8ee',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b132b;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 209, 102, 0.2), transparent),
+                radial-gradient(ellipse 65% 45% at 10% 30%, rgba(255, 107, 107, 0.14), transparent),
+                radial-gradient(ellipse 65% 45% at 90% 55%, rgba(76, 201, 240, 0.16), transparent),
+                radial-gradient(ellipse 70% 45% at 50% 95%, rgba(255, 209, 102, 0.12), transparent);
+            color: #fff8ee;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Twinkling Stars */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.22; transform: scale(0.85); }
+            50% { opacity: 0.92; transform: scale(1.25); }
+        }
+        .star-twinkle {
+            animation: twinkle var(--tw-dur, 3s) ease-in-out infinite;
+            animation-delay: var(--tw-delay, 0s);
+        }
+
+        /* Frosted Card */
+        .festive-card {
+            background: rgba(28, 37, 65, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 248, 238, 0.14);
+            box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.68);
+        }
+
+        /* Polaroid Snapshot Styling */
+        .polaroid {
+            background: #fff8ee;
+            padding: 10px 10px 28px 10px;
+            border-radius: 6px;
+            box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.15);
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.06) translateY(-4px) !important;
+            box-shadow: 0 26px 50px -12px rgba(255, 209, 102, 0.35), 0 0 0 2px rgba(255, 209, 102, 0.55);
+            z-index: 30;
+        }
+
+        /* Washi Tape Strip */
+        .tape {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 68px;
+            height: 22px;
+            background: rgba(255, 209, 102, 0.68);
+            border-left: 2px dashed rgba(255, 255, 255, 0.3);
+            border-right: 2px dashed rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            pointer-events: none;
+        }
+        .tape-coral { background: rgba(255, 107, 107, 0.65); transform: translateX(-50%) rotate(4deg); }
+        .tape-sky { background: rgba(76, 201, 240, 0.62); transform: translateX(-50%) rotate(-5deg); }
+
+        /* Bouncing GIF-style Video Sticker */
+        @keyframes bounceGif {
+            0%, 100% { transform: translateY(0) rotate(-2deg) scale(1, 1); }
+            28% { transform: translateY(-16px) rotate(1.5deg) scale(0.98, 1.02); }
+            55% { transform: translateY(0) rotate(-1.5deg) scale(1.03, 0.97); }
+            78% { transform: translateY(-7px) rotate(1deg) scale(0.99, 1.01); }
+        }
+        .bouncing-gif {
+            animation: bounceGif 2.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        .bouncing-gif:hover {
+            animation-play-state: paused;
+        }
+
+        /* Candle Flame Flicker */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            35% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.95; }
+            70% { transform: scale(0.94, 1.1) rotate(-1deg); opacity: 1; }
+        }
+        .flame {
+            transform-origin: center bottom;
+            animation: flicker 0.95s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.95));
+            cursor: pointer;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .flame.out {
+            opacity: 0;
+            transform: scale(0);
+            animation: none;
+        }
+
+        /* Smoke Puff Animation */
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(0.5); opacity: 0.85; }
+            100% { transform: translateY(-44px) scale(2.2); opacity: 0; }
+        }
+        .smoke-puff {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke-puff.active {
+            animation: smokeRise 1.2s ease-out forwards;
+        }
+
+        /* Celebration Action Buttons */
+        .action-btn {
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .action-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+        }
+        .action-btn:active {
+            transform: translateY(0) scale(0.96);
+        }
+
+        /* Paper Plane Flight */
+        @keyframes glidePlane {
+            0% { transform: translate(-15vw, 72vh) rotate(-14deg) scale(0.85); opacity: 0; }
+            10% { opacity: 1; }
+            50% { transform: translate(48vw, 30vh) rotate(-8deg) scale(1.1); }
+            90% { opacity: 1; }
+            100% { transform: translate(115vw, 6vh) rotate(-16deg) scale(1); opacity: 0; }
+        }
+        .paper-plane-fly {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 95;
+            pointer-events: none;
+            animation: glidePlane 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Jet Fly-By */
+        @keyframes zoomJet {
+            0% { transform: translate(-30vw, 42vh) rotate(-3deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translate(130vw, 22vh) rotate(-3deg); opacity: 0; }
+        }
+        .jet-fly {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 95;
+            pointer-events: none;
+            animation: zoomJet 2s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+        }
+
+        /* Floating Balloons */
+        @keyframes floatBalloonUp {
+            0% { transform: translateY(108vh) translateX(0px) rotate(-3deg); opacity: 0; }
+            10% { opacity: 0.95; }
+            50% { transform: translateY(42vh) translateX(26px) rotate(5deg); }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(-25vh) translateX(-20px) rotate(-5deg); opacity: 0; }
+        }
+        .balloon-rise {
+            position: fixed;
+            bottom: 0;
+            z-index: 90;
+            pointer-events: none;
+            animation: floatBalloonUp var(--dur, 5.2s) ease-in-out forwards;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-cream">
+
+    <!-- Full-screen Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Subtle Decorative Stars Background -->
+    <div id="starfield" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Sticky Minimal Navbar with Discreet Folder Loader -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-night/85 border-b border-cream/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <a href="#" class="flex items-center gap-2 font-display font-bold text-base sm:text-xl text-cream tracking-tight shrink-0">
+                <span class="text-gold">🎉</span>
+                <span>Adriel <span class="text-skyblue">Rayen</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-cream/80">
+                <a href="#cake" class="hover:text-gold transition-colors">Cake &amp; Wish</a>
+                <a href="#clip" class="hover:text-coral transition-colors">Bouncing Clip</a>
+                <a href="#story" class="hover:text-skyblue transition-colors">Our Story</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <!-- Discreet Local Folder Picker Button -->
+                <input id="folder-picker" type="file" webkitdirectory multiple class="hidden" aria-label="Load Photos from Folder">
+                <label for="folder-picker" id="folder-btn" class="cursor-pointer px-3 py-1.5 rounded-full bg-cream/10 border border-cream/25 text-cream/90 hover:bg-cream/20 hover:border-gold/50 transition-all text-xs font-medium flex items-center gap-1.5 whitespace-nowrap">
+                    <span>📁</span>
+                    <span id="folder-btn-text">Load Photos from Folder</span>
+                </label>
+
+                <button onclick="launchConfetti(140)" class="hidden sm:inline-flex px-4 py-1.5 rounded-full bg-gradient-to-r from-gold to-coral text-night font-display font-semibold text-xs sm:text-sm shadow-lg shadow-gold/25 hover:brightness-110 transition-all active:scale-95">
+                    Pop Confetti
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION (with scattered IMG_1348 & IMG_6463) -->
+    <section class="relative z-10 pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Left Scattered Polaroid: IMG_1348 -->
+            <div class="hidden lg:flex lg:col-span-3 justify-center">
+                <div class="polaroid w-52 -rotate-6">
+                    <div class="tape"></div>
+                    <img data-base="IMG_1348" src="IMG_1348.JPG" alt="Adriel memory IMG_1348" class="w-full h-56 object-cover rounded-sm">
+                    <p class="font-hand text-night text-lg text-center mt-2">Classic Adriel 😄</p>
+                </div>
+            </div>
+
+            <!-- Center Hero Content -->
+            <div class="lg:col-span-6 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs sm:text-sm font-semibold mb-5">
+                    <span>✨</span> Wishing You the Best Year Ahead <span>✈️</span>
+                </div>
+
+                <h1 class="font-display font-bold text-4xl sm:text-6xl leading-tight tracking-tight text-cream">
+                    Happy Birthday,<br>
+                    <span class="bg-gradient-to-r from-gold via-coral to-skyblue bg-clip-text text-transparent">Adriel Rayen!</span>
+                </h1>
+
+                <p class="mt-4 text-cream/80 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+                    A little corner of the internet celebrating an amazing friend, big dreams, and all the laughs along the way.
+                </p>
+
+                <!-- Interactive Celebration & Flying Buttons -->
+                <div class="mt-8 flex flex-wrap justify-center gap-3">
+                    <button onclick="launchConfetti(160)" class="action-btn px-5 py-3 rounded-2xl bg-gradient-to-r from-gold to-amber-300 text-night font-display font-semibold text-sm shadow-lg shadow-gold/25 flex items-center gap-2">
+                        <span>🎊</span> Confetti Burst
+                    </button>
+                    <button onclick="launchPaperPlane()" class="action-btn px-5 py-3 rounded-2xl bg-skyblue/20 border border-skyblue/50 text-cream font-display font-semibold text-sm shadow-lg shadow-skyblue/15 hover:bg-skyblue/30 flex items-center gap-2">
+                        <span>🛩️</span> Launch Paper Planes
+                    </button>
+                    <button onclick="releaseBalloons()" class="action-btn px-5 py-3 rounded-2xl bg-coral/20 border border-coral/50 text-cream font-display font-semibold text-sm shadow-lg shadow-coral/15 hover:bg-coral/30 flex items-center gap-2">
+                        <span>🎈</span> Release Balloons
+                    </button>
+                    <button onclick="launchJet()" class="action-btn px-5 py-3 rounded-2xl bg-cream/10 border border-cream/30 text-cream font-display font-semibold text-sm hover:bg-cream/20 flex items-center gap-2">
+                        <span>✈️</span> Jet Fly-By
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Scattered Polaroid: IMG_6463 -->
+            <div class="hidden lg:flex lg:col-span-3 justify-center">
+                <div class="polaroid w-52 rotate-6 mt-8">
+                    <div class="tape tape-coral"></div>
+                    <img data-base="IMG_6463" src="IMG_6463.JPG" alt="Adriel memory IMG_6463" class="w-full h-56 object-cover rounded-sm">
+                    <p class="font-hand text-night text-lg text-center mt-2">All smiles ✨</p>
+                </div>
+            </div>
+
+            <!-- Mobile-only stacked view for the 2 Hero Polaroids -->
+            <div class="flex lg:hidden justify-center gap-4 flex-wrap mt-2">
+                <div class="polaroid w-40 -rotate-3">
+                    <div class="tape"></div>
+                    <img data-base="IMG_1348" src="IMG_1348.JPG" alt="Adriel memory IMG_1348" class="w-full h-40 object-cover rounded-sm">
+                    <p class="font-hand text-night text-base text-center mt-1.5">Classic Adriel 😄</p>
+                </div>
+                <div class="polaroid w-40 rotate-3">
+                    <div class="tape tape-coral"></div>
+                    <img data-base="IMG_6463" src="IMG_6463.JPG" alt="Adriel memory IMG_6463" class="w-full h-40 object-cover rounded-sm">
+                    <p class="font-hand text-night text-base text-center mt-1.5">All smiles ✨</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE BIRTHDAY CAKE & BOUNCING VIDEO SECTION -->
+    <section id="cake" class="relative z-10 py-14 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+            <!-- Interactive Cake Card -->
+            <div class="lg:col-span-7 festive-card rounded-3xl p-6 sm:p-10 text-center relative">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-coral/20 border border-coral/40 text-coral text-xs font-semibold uppercase tracking-wider mb-3">Make a Wish</span>
+                <h2 class="font-display font-bold text-2xl sm:text-4xl text-cream">Blow Out the Candles!</h2>
+                <p class="text-cream/75 text-sm sm:text-base mt-2">Click any candle flame—or tap the button below—to make your birthday wish.</p>
+
+                <!-- SVG Layered Birthday Cake -->
+                <div class="mt-6 flex justify-center">
+                    <svg id="birthday-cake-svg" viewBox="0 0 360 270" class="w-full max-w-sm h-auto select-none" aria-label="Interactive Birthday Cake">
+                        <!-- Plate Shadow -->
+                        <ellipse cx="180" cy="242" rx="145" ry="18" fill="rgba(0,0,0,0.35)"/>
+                        <!-- Plate -->
+                        <ellipse cx="180" cy="236" rx="135" ry="15" fill="#E2E8F0"/>
+                        <ellipse cx="180" cy="234" rx="122" ry="11" fill="#F8FAFC"/>
+
+                        <!-- Bottom Cake Tier -->
+                        <rect x="65" y="168" width="230" height="64" rx="14" fill="#ff6b6b"/>
+                        <rect x="65" y="198" width="230" height="10" fill="#ffd166"/>
+                        <!-- Bottom Frosting Drips -->
+                        <path d="M65,176 Q85,196 105,176 Q125,198 145,176 Q165,195 185,176 Q205,199 225,176 Q245,195 265,176 Q280,192 295,176 L295,168 Q295,158 282,158 L78,158 Q65,158 65,168 Z" fill="#fff8ee"/>
+
+                        <!-- Top Cake Tier -->
+                        <rect x="98" y="110" width="164" height="58" rx="12" fill="#4cc9f0"/>
+                        <rect x="98" y="136" width="164" height="8" fill="#ffd166"/>
+                        <!-- Top Frosting Drips -->
+                        <path d="M98,118 Q115,134 132,118 Q148,136 165,118 Q182,132 198,118 Q215,135 232,118 Q248,132 262,118 L262,110 Q262,102 250,102 L110,102 Q98,102 98,110 Z" fill="#fff8ee"/>
+
+                        <!-- Sprinkles -->
+                        <circle cx="122" cy="150" r="3" fill="#ff6b6b"/>
+                        <circle cx="155" cy="154" r="3" fill="#fff8ee"/>
+                        <circle cx="205" cy="152" r="3" fill="#ff6b6b"/>
+                        <circle cx="238" cy="150" r="3" fill="#fff8ee"/>
+                        <circle cx="105" cy="218" r="3.5" fill="#4cc9f0"/>
+                        <circle cx="150" cy="222" r="3.5" fill="#ffd166"/>
+                        <circle cx="195" cy="217" r="3.5" fill="#fff8ee"/>
+                        <circle cx="248" cy="220" r="3.5" fill="#4cc9f0"/>
+
+                        <!-- 5 Interactive Candles -->
+                        <g onclick="extinguishCandle(0)">
+                            <rect x="120" y="64" width="10" height="40" rx="3" fill="#ffd166"/>
+                            <line x1="125" y1="64" x2="125" y2="57" stroke="#334155" stroke-width="2"/>
+                            <circle class="smoke-puff" id="smoke-0" cx="125" cy="52" r="6" fill="#CBD5E1"/>
+                            <path class="flame" id="flame-0" d="M125,32 C133,44 133,54 125,57 C117,54 117,44 125,32 Z" fill="#ffd166"/>
+                        </g>
+                        <g onclick="extinguishCandle(1)">
+                            <rect x="148" y="58" width="10" height="46" rx="3" fill="#ff6b6b"/>
+                            <line x1="153" y1="58" x2="153" y2="51" stroke="#334155" stroke-width="2"/>
+                            <circle class="smoke-puff" id="smoke-1" cx="153" cy="46" r="6" fill="#CBD5E1"/>
+                            <path class="flame" id="flame-1" d="M153,26 C161,38 161,48 153,51 C145,48 145,38 153,26 Z" fill="#ffd166"/>
+                        </g>
+                        <g onclick="extinguishCandle(2)">
+                            <rect x="175" y="52" width="10" height="52" rx="3" fill="#4cc9f0"/>
+                            <line x1="180" y1="52" x2="180" y2="45" stroke="#334155" stroke-width="2"/>
+                            <circle class="smoke-puff" id="smoke-2" cx="180" cy="40" r="6" fill="#CBD5E1"/>
+                            <path class="flame" id="flame-2" d="M180,20 C188,32 188,42 180,45 C172,42 172,32 180,20 Z" fill="#ffd166"/>
+                        </g>
+                        <g onclick="extinguishCandle(3)">
+                            <rect x="202" y="58" width="10" height="46" rx="3" fill="#ff6b6b"/>
+                            <line x1="207" y1="58" x2="207" y2="51" stroke="#334155" stroke-width="2"/>
+                            <circle class="smoke-puff" id="smoke-3" cx="207" cy="46" r="6" fill="#CBD5E1"/>
+                            <path class="flame" id="flame-3" d="M207,26 C215,38 215,48 207,51 C199,48 199,38 207,26 Z" fill="#ffd166"/>
+                        </g>
+                        <g onclick="extinguishCandle(4)">
+                            <rect x="230" y="64" width="10" height="40" rx="3" fill="#ffd166"/>
+                            <line x1="235" y1="64" x2="235" y2="57" stroke="#334155" stroke-width="2"/>
+                            <circle class="smoke-puff" id="smoke-4" cx="235" cy="52" r="6" fill="#CBD5E1"/>
+                            <path class="flame" id="flame-4" d="M235,32 C243,44 243,54 235,57 C227,54 227,44 235,32 Z" fill="#ffd166"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Wish Message Box -->
+                <div id="wish-message" class="hidden mt-4 px-5 py-3 rounded-2xl bg-gold/15 border border-gold/40 text-gold font-display font-semibold text-base sm:text-lg">
+                    🎉 Wish made! May your skies always be clear and your dreams take flight, Adriel! ✈️
+                </div>
+
+                <!-- Cake Action Buttons -->
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <button onclick="blowOutAllCandles()" class="action-btn px-5 py-2.5 rounded-full bg-gradient-to-r from-coral to-gold text-night font-display font-semibold text-sm shadow-lg shadow-coral/25">
+                        💨 Blow Out Candles
+                    </button>
+                    <button onclick="relightAllCandles()" class="action-btn px-5 py-2.5 rounded-full bg-cream/10 border border-cream/30 text-cream font-display font-semibold text-sm hover:bg-cream/20">
+                        🔥 Relight Candles
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Bouncing GIF-style Video + Scattered IMG_2399 -->
+            <div id="clip" class="lg:col-span-5 flex flex-col items-center gap-8">
+                <div class="bouncing-gif relative bg-cream p-3 rounded-3xl shadow-2xl shadow-skyblue/20 border-4 border-gold/70 max-w-xs w-full">
+                    <div class="absolute -top-3.5 -right-3 bg-coral text-cream text-xs font-display font-bold px-3 py-1 rounded-full shadow-md rotate-6">
+                        LOOPING ✨
+                    </div>
+                    <div class="rounded-2xl overflow-hidden bg-night aspect-[3/4] relative flex items-center justify-center">
+                        <video id="bouncing-video" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                    </div>
+                    <p class="font-hand text-night text-xl text-center mt-2">Pure energy right here</p>
+                </div>
+
+                <!-- Scattered Polaroid beside video: IMG_2399 -->
+                <div class="polaroid w-52 sm:w-56 -rotate-3 self-center lg:self-end">
+                    <div class="tape tape-sky"></div>
+                    <img data-base="IMG_2399" src="IMG_2399.JPG" alt="Adriel memory IMG_2399" class="w-full h-44 object-cover rounded-sm">
+                    <p class="font-hand text-night text-lg text-center mt-2">Classroom legends</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FLIGHT-PATH FRIENDSHIP TIMELINE (6 exact verbatim parts + scattered photos) -->
+    <section id="story" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-skyblue/15 border border-skyblue/40 text-skyblue text-xs font-semibold uppercase tracking-wider mb-3">Flight Path of Our Friendship</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-cream">How It All Took Off</h2>
+            </div>
+
+            <!-- Timeline Wrapper -->
+            <div id="timeline-container" class="relative">
+                <!-- Vertical Dashed Path -->
+                <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-0.5 md:-translate-x-1/2 border-l-2 border-dashed border-skyblue/45"></div>
+
+                <!-- Scrolling Plane Icon Tracking Along Path -->
+                <div id="scroll-plane" class="absolute left-5 md:left-1/2 -translate-x-1/2 z-20 transition-all duration-100 pointer-events-none" style="top: 0%;">
+                    <div class="w-10 h-10 rounded-full bg-gold text-night flex items-center justify-center shadow-lg shadow-gold/50 rotate-180 text-lg">
+                        ✈️
+                    </div>
+                </div>
+
+                <!-- PART 1 -->
+                <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
+                    <div class="pl-14 md:pl-0 md:pr-12">
+                        <div class="festive-card rounded-3xl p-6 sm:p-8 border-l-4 border-l-gold">
+                            <span class="text-gold text-xs font-bold uppercase tracking-widest">Part 1</span>
+                            <p class="mt-3 text-cream/95 leading-relaxed text-sm sm:text-base">
+                                You joined school late and I can't lie, when I had to sit next to you I was a bit unsure because I wasn't a very confident person back then.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Scattered Photo: IMG_3179 -->
+                    <div class="pl-14 md:pl-12 flex justify-center md:justify-start">
+                        <div class="polaroid w-56 rotate-3">
+                            <div class="tape"></div>
+                            <img data-base="IMG_3179" src="IMG_3179.JPG" alt="Adriel memory IMG_3179" class="w-full h-48 object-cover rounded-sm">
+                            <p class="font-hand text-night text-lg text-center mt-2">Locked in 📚</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PART 2 -->
+                <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
+                    <!-- Scattered Photo: IMG_6509 -->
+                    <div class="order-2 md:order-1 pl-14 md:pl-0 md:pr-12 flex justify-center md:justify-end">
+                        <div class="polaroid w-56 -rotate-4">
+                            <div class="tape tape-coral"></div>
+                            <img data-base="IMG_6509" src="IMG_6509.JPG" alt="Adriel memory IMG_6509" class="w-full h-48 object-cover rounded-sm">
+                            <p class="font-hand text-night text-lg text-center mt-2">Best seatmate ever</p>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 pl-14 md:pl-12">
+                        <div class="festive-card rounded-3xl p-6 sm:p-8 border-l-4 border-l-coral">
+                            <span class="text-coral text-xs font-bold uppercase tracking-widest">Part 2</span>
+                            <p class="mt-3 text-cream/95 leading-relaxed text-sm sm:text-base">
+                                I know you've told me you thought we might not hit it off at the start, when I initially went to a wedding and you thought I might be a mean guy. I'll be honest, I probably felt way worse about you. It wasn't like I didn't know who you were. You were quite a popular guy in the grade and I was worried you wouldn't you wanna be friends with a nobody like me and sit next to me.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PART 3 -->
+                <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
+                    <div class="pl-14 md:pl-0 md:pr-12">
+                        <div class="festive-card rounded-3xl p-6 sm:p-8 border-l-4 border-l-skyblue">
+                            <span class="text-skyblue text-xs font-bold uppercase tracking-widest">Part 3</span>
+                            <p class="mt-3 text-cream/95 leading-relaxed text-sm sm:text-base">
+                                But you were genuinely one of the nicest and friendliest people I had ever met. I was never good at socializing, but around you I felt like I could open up and be myself. Whenever I talked with or hung out with someone else I constantly feared being judged, but never around you, not once.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Scattered Photo: IMG_7132 -->
+                    <div class="pl-14 md:pl-12 flex justify-center md:justify-start">
+                        <div class="polaroid w-56 rotate-2">
+                            <div class="tape tape-sky"></div>
+                            <img data-base="IMG_7132" src="IMG_7132.JPG" alt="Adriel memory IMG_7132" class="w-full h-48 object-cover rounded-sm">
+                            <p class="font-hand text-night text-lg text-center mt-2">Nonstop laughs 😂</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PART 4 -->
+                <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
+                    <!-- Scattered Photo: IMG_7222 -->
+                    <div class="order-2 md:order-1 pl-14 md:pl-0 md:pr-12 flex justify-center md:justify-end">
+                        <div class="polaroid w-56 -rotate-3">
+                            <div class="tape"></div>
+                            <img data-base="IMG_7222" src="IMG_7222.JPG" alt="Adriel memory IMG_7222" class="w-full h-48 object-cover rounded-sm">
+                            <p class="font-hand text-night text-lg text-center mt-2">Good vibes always</p>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 pl-14 md:pl-12">
+                        <div class="festive-card rounded-3xl p-6 sm:p-8 border-l-4 border-l-gold">
+                            <span class="text-gold text-xs font-bold uppercase tracking-widest">Part 4</span>
+                            <p class="mt-3 text-cream/95 leading-relaxed text-sm sm:text-base">
+                                In the past 2 years I have learnt more from you than you could imagine. You have this way with people and such a contagious personality. Over the last 2 years, by being the charismatic character you are, you also allowed me to go past my boundaries and become a more confident person and less insecure.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PART 5 -->
+                <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
+                    <div class="pl-14 md:pl-0 md:pr-12">
+                        <div class="festive-card rounded-3xl p-6 sm:p-8 border-l-4 border-l-coral">
+                            <span class="text-coral text-xs font-bold uppercase tracking-widest">Part 5</span>
+                            <p class="mt-3 text-cream/95 leading-relaxed text-sm sm:text-base">
+                                But thats not it. You're relentless drive is infectious as well. You were so fixed on your aspiration to becoming a pilot and watching you work so hard to get there inspired me to work harder as well.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Scattered Photo: IMG_7929 -->
+                    <div class="pl-14 md:pl-12 flex justify-center md:justify-start">
+                        <div class="polaroid w-56 rotate-3">
+                            <div class="tape tape-coral"></div>
+                            <img data-base="IMG_7929" src="IMG_7929.JPG" alt="Adriel memory IMG_7929" class="w-full h-48 object-cover rounded-sm">
+                            <p class="font-hand text-night text-lg text-center mt-2">Keep aiming high ✈️</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PART 6: FINALE -->
+                <div class="relative pt-6 pl-14 md:pl-0">
+                    <div class="max-w-3xl mx-auto festive-card rounded-3xl p-8 sm:p-12 text-center border-2 border-gold/50 shadow-2xl shadow-gold/15">
+                        <span class="inline-block px-4 py-1 rounded-full bg-gold/20 text-gold text-xs font-bold uppercase tracking-widest mb-4">Part 6 • Final Approach</span>
+
+                        <p class="text-cream/95 text-lg sm:text-2xl leading-relaxed font-display font-medium">
+                            It's like that quote from coach carter: "And as we let our own light shine, we unconsciously give others permission to do the same."
+                        </p>
+                        <p class="mt-6 text-cream/95 text-lg sm:text-2xl leading-relaxed font-display font-medium">
+                            You are that light ,Adriel. And I'm sure not just for me, but for anyone who had the good fortune to be your friend. Happy Birthday.
+                        </p>
+
+                        <button onclick="launchConfetti(220); releaseBalloons(); launchPaperPlane();" class="mt-8 action-btn px-7 py-3.5 rounded-full bg-gradient-to-r from-gold via-coral to-skyblue text-night font-display font-bold text-base shadow-xl shadow-gold/25">
+                            🎊 Launch Grand Finale Celebration!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Footer -->
+    <footer class="relative z-10 py-10 text-center border-t border-cream/10 text-cream/60 text-sm">
+        <p>Made with friendship for <span class="text-gold font-semibold">Adriel Rayen</span> • Clear skies ahead ✈️</p>
+    </footer>
+
+    <!-- JAVASCRIPT: Auto-fallback, Folder Loader, Cake, Flying Animations, Confetti, Scroll Plane -->
+    <script>
+        /* =========================================================
+           1. AUTO EXTENSION FALLBACK (.JPG, .jpg, .JPEG, .jpeg)
+           ========================================================= */
+        const IMG_EXTS = ['.JPG', '.jpg', '.JPEG', '.jpeg'];
+
+        function attachImageFallbacks() {
+            document.querySelectorAll('img[data-base]').forEach((img) => {
+                let idx = 0;
+                const base = img.dataset.base;
+
+                img.onerror = function () {
+                    idx++;
+                    if (idx < IMG_EXTS.length) {
+                        img.src = base + IMG_EXTS[idx];
+                    } else {
+                        img.onerror = null;
+                        const box = document.createElement('div');
+                        box.className = 'w-full rounded-sm flex flex-col items-center justify-center text-center p-3 bg-gradient-to-br from-night/10 via-skyblue/15 to-coral/15 border-2 border-dashed border-night/30 text-night cursor-pointer';
+                        box.style.height = img.classList.contains('h-56') ? '14rem' : img.classList.contains('h-48') ? '12rem' : img.classList.contains('h-44') ? '11rem' : '10rem';
+                        box.innerHTML = `
+                            <span class="text-2xl mb-1">📷</span>
+                            <span class="font-mono text-xs font-bold">${base}.JPG</span>
+                            <span class="text-[10px] opacity-75 mt-1">Click "Load Photos from Folder" above</span>
+                        `;
+                        box.addEventListener('click', () => document.getElementById('folder-picker').click());
+                        box.dataset.fallbackFor = base;
+                        img.replaceWith(box);
+                    }
+                };
+            });
+        }
+
+        /* Video fallback: try IMG_7072.MOV then IMG_7072.mov */
+        function attachVideoFallback() {
+            const vid = document.getElementById('bouncing-video');
+            if (!vid) return;
+            const sources = ['IMG_7072.MOV', 'IMG_7072.mov'];
+            let vIdx = 0;
+
+            vid.onerror = function () {
+                vIdx++;
+                if (vIdx < sources.length) {
+                    vid.src = sources[vIdx];
+                    vid.load();
+                }
+            };
+            vid.src = sources[0];
+        }
+
+        /* =========================================================
+           2. LOAD PHOTOS FROM FOLDER (webkitdirectory)
+           Instantly swaps all 8 images & IMG_7072.MOV via Blob URLs
+           ========================================================= */
+        document.getElementById('folder-picker').addEventListener('change', function (e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+
+            const fileMap = new Map();
+            files.forEach((file) => {
+                fileMap.set(file.name.toLowerCase(), file);
+            });
+
+            let matchedPhotos = 0;
+            const bases = ['IMG_1348', 'IMG_2399', 'IMG_3179', 'IMG_6463', 'IMG_6509', 'IMG_7132', 'IMG_7222', 'IMG_7929'];
+
+            bases.forEach((base) => {
+                const candidate = ['.jpg', '.jpeg', '.png', '.webp']
+                    .map((ext) => fileMap.get((base + ext).toLowerCase()))
+                    .find(Boolean);
+
+                if (candidate) {
+                    const url = URL.createObjectURL(candidate);
+                    matchedPhotos++;
+
+                    // Update existing <img> tags
+                    document.querySelectorAll(`img[data-base="${base}"]`).forEach((img) => {
+                        img.onerror = null;
+                        img.src = url;
+                    });
+
+                    // Restore any fallback placeholder boxes back into <img>
+                    document.querySelectorAll(`[data-fallback-for="${base}"]`).forEach((box) => {
+                        const img = document.createElement('img');
+                        img.dataset.base = base;
+                        img.alt = `Adriel memory ${base}`;
+                        img.src = url;
+                        img.className = 'w-full object-cover rounded-sm';
+                        img.style.height = box.style.height;
+                        box.replaceWith(img);
+                    });
+                }
+            });
+
+            // Update bouncing video
+            const videoFile = fileMap.get('img_7072.mov') || fileMap.get('img_7072.mp4');
+            if (videoFile) {
+                const vid = document.getElementById('bouncing-video');
+                if (vid) {
+                    vid.onerror = null;
+                    vid.src = URL.createObjectURL(videoFile);
+                    vid.load();
+                    vid.play().catch(() => {});
+                }
+            }
+
+            const btnText = document.getElementById('folder-btn-text');
+            if (btnText) {
+                btnText.textContent = matchedPhotos > 0 ? `Loaded ${matchedPhotos} Photos ✓` : 'Load Photos from Folder';
+            }
+        });
+
+        /* =========================================================
+           3. DECORATIVE STARFIELD
+           ========================================================= */
+        function createStarfield() {
+            const field = document.getElementById('starfield');
+            for (let i = 0; i < 45; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-twinkle absolute rounded-full bg-cream';
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--tw-dur', (Math.random() * 3 + 2) + 's');
+                star.style.setProperty('--tw-delay', (Math.random() * 4) + 's');
+                field.appendChild(star);
+            }
+        }
+
+        /* =========================================================
+           4. INTERACTIVE BIRTHDAY CAKE
+           ========================================================= */
+        const candleStates = [true, true, true, true, true];
+
+        function extinguishCandle(index) {
+            if (!candleStates[index]) return;
+            candleStates[index] = false;
+            document.getElementById(`flame-${index}`).classList.add('out');
+            const smoke = document.getElementById(`smoke-${index}`);
+            smoke.classList.remove('active');
+            void smoke.offsetWidth;
+            smoke.classList.add('active');
+
+            if (candleStates.every((s) => !s)) {
+                document.getElementById('wish-message').classList.remove('hidden');
+                launchConfetti(180);
+            }
+        }
+
+        function blowOutAllCandles() {
+            candleStates.forEach((lit, idx) => {
+                if (lit) setTimeout(() => extinguishCandle(idx), idx * 110);
+            });
+        }
+
+        function relightAllCandles() {
+            candleStates.forEach((_, idx) => {
+                candleStates[idx] = true;
+                document.getElementById(`flame-${idx}`).classList.remove('out');
+            });
+            document.getElementById('wish-message').classList.add('hidden');
+        }
+
+        /* =========================================================
+           5. FLYING ANIMATIONS (Paper Planes, Balloons, Jet Fly-By)
+           ========================================================= */
+        function launchPaperPlane() {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const plane = document.createElement('div');
+                    plane.className = 'paper-plane-fly text-5xl sm:text-6xl drop-shadow-lg';
+                    plane.innerHTML = '🛩️';
+                    plane.style.top = (Math.random() * 28 - 10) + 'vh';
+                    document.body.appendChild(plane);
+                    setTimeout(() => plane.remove(), 3000);
+                }, i * 240);
+            }
+        }
+
+        function launchJet() {
+            const jet = document.createElement('div');
+            jet.className = 'jet-fly flex items-center gap-2';
+            jet.style.top = (Math.random() * 20) + 'vh';
+            jet.innerHTML = `
+                <div class="w-40 sm:w-64 h-1.5 rounded-full bg-gradient-to-r from-transparent via-cream/60 to-cream shadow-[0_0_12px_rgba(255,248,238,0.8)]"></div>
+                <span class="text-4xl sm:text-5xl">✈️</span>
+            `;
+            document.body.appendChild(jet);
+            setTimeout(() => jet.remove(), 2200);
+        }
+
+        function releaseBalloons() {
+            const colors = ['#ffd166', '#ff6b6b', '#4cc9f0', '#a78bfa', '#34d399'];
+            for (let i = 0; i < 12; i++) {
+                const b = document.createElement('div');
+                b.className = 'balloon-rise';
+                const color = colors[i % colors.length];
+                b.style.left = (Math.random() * 90 + 2) + 'vw';
+                b.style.setProperty('--dur', (Math.random() * 2.5 + 4.2) + 's');
+                b.style.animationDelay = (Math.random() * 0.8) + 's';
+                b.innerHTML = `
+                    <svg width="46" height="62" viewBox="0 0 46 62">
+                        <ellipse cx="23" cy="22" rx="19" ry="22" fill="${color}"/>
+                        <ellipse cx="16" cy="14" rx="5" ry="7" fill="rgba(255,255,255,0.35)" transform="rotate(-20 16 14)"/>
+                        <polygon points="20,43 26,43 23,48" fill="${color}"/>
+                        <path d="M23,48 Q19,54 25,62" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" fill="none"/>
+                    </svg>
+                `;
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 7500);
+            }
+        }
+
+        /* =========================================================
+           6. CONFETTI CANNON
+           ========================================================= */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const ctx = confettiCanvas.getContext('2d');
+        let particles = [];
+        let animatingConfetti = false;
+
+        function resizeCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti(count = 140) {
+            const colors = ['#ffd166', '#ff6b6b', '#4cc9f0', '#fff8ee', '#34d399'];
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 180,
+                    y: window.innerHeight * 0.45,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.9) * 15 - 3,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    gravity: 0.28,
+                    opacity: 1
+                });
+            }
+            if (!animatingConfetti) {
+                animatingConfetti = true;
+                updateConfetti();
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            particles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotSpeed;
+                p.opacity -= 0.008;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(p.opacity, 0);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                ctx.restore();
+
+                if (p.opacity <= 0 || p.y > confettiCanvas.height + 20) {
+                    particles.splice(idx, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                requestAnimationFrame(updateConfetti);
+            } else {
+                animatingConfetti = false;
+                ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        /* =========================================================
+           7. SCROLL-TRACKING PLANE ON TIMELINE
+           ========================================================= */
+        function updateScrollPlane() {
+            const container = document.getElementById('timeline-container');
+            const plane = document.getElementById('scroll-plane');
+            if (!container || !plane) return;
+            const rect = container.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            const progress = Math.min(Math.max((windowHeight * 0.5 - rect.top) / rect.height, 0), 0.96);
+            plane.style.top = (progress * 100) + '%';
+        }
+        window.addEventListener('scroll', updateScrollPlane, { passive: true });
+
+        /* Initialize on load */
+        window.onload = function () {
+            createStarfield();
+            attachImageFallbacks();
+            attachVideoFallback();
+            updateScrollPlane();
+            setTimeout(() => launchConfetti(90), 400);
+        };
+    </script>
+</body>
+</html>
